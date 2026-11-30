@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DJ Studio</title>
+<meta name="description" content="DJ Studio: a two-deck DJ mixer for Windows and Android."><meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:#0a0a0a;color:#f1ece1;font:17px/1.6 Georgia,"Times New Roman",serif;text-align:center;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left))}
+main{max-width:640px;margin:0 auto;padding:44px 0 32px}
+svg.rec{width:132px;height:132px;display:block;margin:0 auto 18px}
+h1{font-size:clamp(34px,8vw,52px);letter-spacing:.14em;margin:0;font-weight:400;text-transform:uppercase}
+.rule{width:96px;height:1px;background:#c9a24b;margin:18px auto}
+.tag{color:#b9b2a2;font-style:italic;margin:0 0 30px}
+.btns{display:flex;flex-direction:column;gap:12px;align-items:center}
+button,a.btn{font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;width:min(100%,320px);border-radius:3px;letter-spacing:.06em}
+#install{background:#c9a24b;color:#0a0a0a;border:1px solid #c9a24b;font-weight:700}
+#install:hover{background:#d8b45e}
+a.btn{background:transparent;color:#f1ece1;border:1px solid #6b6455}a.btn:hover{border-color:#c9a24b;color:#c9a24b}
+#note{min-height:1.6em;margin:16px 0 0;color:#c9a24b;font-size:15px}
+h2{font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:15px;color:#c9a24b;margin:42px 0 8px}
+ul{list-style:none;padding:0;margin:0;color:#d6cfbf}li{padding:6px 0;border-bottom:1px solid #1f1d19}
+.steps{text-align:left;background:#12110f;border:1px solid #26231d;padding:6px 18px;margin-top:10px}
+.steps p{margin:12px 0;font-size:15.5px}.steps b{color:#f1ece1}
+footer{margin-top:40px;color:#7d7667;font-size:13px}
+</style></head><body><main>
+<svg class="rec" viewBox="0 0 120 120" role="img" aria-label="Vinyl record"><circle cx="60" cy="60" r="56" fill="#141311" stroke="#c9a24b" stroke-width="2"/><circle cx="60" cy="60" r="44" fill="none" stroke="#2a2823"/><circle cx="60" cy="60" r="34" fill="none" stroke="#2a2823"/><circle cx="60" cy="60" r="22" fill="#c9a24b"/><circle cx="60" cy="60" r="3.5" fill="#0a0a0a"/></svg>
+<h1>DJ Studio</h1><div class="rule"></div>
+<p class="tag">A two-deck mixer for your laptop and your phone.</p>
+<div class="btns">
+<button id="install" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span id="itxt">Install App</span></button>
+<a class="btn" href="app.html">Open in Browser</a></div>
+<p id="note" role="status"></p>
+<h2>Features</h2>
+<ul><li>Two decks with EQ, loops, hot cues, scratch and sampler</li><li>Import your own songs, files or whole folders</li><li>Microphone, live recording and DJ drops</li><li>Headphone pre-listening and output selection</li><li>YouTube player alongside your mix</li></ul>
+<h2>How to install</h2>
+<div class="steps"><p><b>Windows (Edge or Chrome):</b> press Install App, or click the install icon at the right end of the address bar.</p>
+<p><b>Android (Chrome):</b> press Install App, or open the &#8942; menu and choose Install app.</p>
+<p><b>iPhone / iPad (Safari):</b> tap Share, then Add to Home Screen.</p></div>
+<footer>Works offline once installed. YouTube needs internet.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),note=m=>$('#note').textContent=m;
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)location.replace('app.html');
+let dp=null;const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(ua),win=/Windows/.test(ua);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;note('Ready to install on this device.')});
+addEventListener('appinstalled',()=>{dp=null;note('Installed. Open DJ Studio from your Start menu or home screen.')});
+$('#install').onclick=async()=>{
+ if(dp){dp.prompt();const r=await dp.userChoice;dp=null;note(r.outcome=='accepted'?'Installing...':'Install cancelled. Press the button to try again.');return}
+ note(ios?'On iPhone: tap the Share button, then Add to Home Screen.':android?'Open the browser menu (\u22EE) and tap Install app. If you do not see it, use Chrome. If already installed, open it from your home screen.':win?'Use Edge or Chrome: click the install icon at the right of the address bar. If already installed, open it from the Start menu.':'Use Chrome or Edge, then choose Install from the address bar or menu.')};
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
