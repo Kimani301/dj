@@ -257,12 +257,14 @@ button,select,input[type=text],input[type=file]{max-width:100%}
 #p-yt[hidden]{display:none!important}#ycl{float:right;padding:4px 10px}
 .yr{display:flex;gap:8px;align-items:center;padding:5px;border-radius:8px;cursor:pointer}.yr:hover{background:#151d2c}.yr img{width:96px;height:54px;object-fit:cover;border-radius:6px;flex:none}.yr b{font-size:12px;line-height:1.25;display:block}
 #yres{margin-top:8px}
+#p-mus{position:fixed!important;right:10px;bottom:10px;top:56px;left:auto;width:min(450px,calc(100vw - 20px));z-index:60;overflow:auto;background:#0d1118;border:1px solid #2a3344;border-radius:12px;box-shadow:0 12px 44px #000c;padding:10px;margin:0}
+#p-mus[hidden]{display:none!important}#mcl{float:right;padding:4px 10px}.mr{display:flex;gap:8px;align-items:center;padding:6px;border-bottom:1px solid #1d2430}.mr img{width:48px;height:48px;object-fit:cover;border-radius:6px;flex:none;background:#151d2c}.mr>div{flex:1;min-width:0}.mr b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mr button{padding:5px 8px;font-size:11px;min-height:0}
 </style></head><body><div class="w">
-<div class="stk"><header class="top"><h2>&#127911; DJ STUDIO</h2><button id="as">&#9654; AUTOMATIC</button><button id="ax">Stop</button><button id="echo">Echo FX</button><button id="inst" hidden>&#11015; Install app</button><button id="rec">&#9679; REC</button><canvas id="vu" width="120" height="18" title="Main level (top) and mic level (bottom)"></canvas><div id="ast" class="mu">Add songs in Library, then press AUTOMATIC.</div></header><div class="mon"><div><canvas class="wf" width="600" height="92"></canvas><canvas class="ov" width="600" height="14"></canvas></div><div><canvas class="wf" width="600" height="92"></canvas><canvas class="ov" width="600" height="14"></canvas></div><label class="xl">A<input id="xf" type="range" min="0" max="100" value="0">B</label></div></div><nav class="tabs"><button class="tab on" data-p="fx">FX</button><button class="tab" data-p="live">Live</button><button class="tab" data-p="yt">YouTube</button><button class="tab" data-p="smp">Sampler</button><button class="tab" data-p="ai">AI DJ</button><button class="tab" data-p="auto">Auto-mix</button></nav>
+<div class="stk"><header class="top"><h2>&#127911; DJ STUDIO</h2><button id="as">&#9654; AUTOMATIC</button><button id="ax">Stop</button><button id="echo">Echo FX</button><button id="inst" hidden>&#11015; Install app</button><button id="rec">&#9679; REC</button><canvas id="vu" width="120" height="18" title="Main level (top) and mic level (bottom)"></canvas><div id="ast" class="mu">Add songs in Library, then press AUTOMATIC.</div></header><div class="mon"><div><canvas class="wf" width="600" height="92"></canvas><canvas class="ov" width="600" height="14"></canvas></div><div><canvas class="wf" width="600" height="92"></canvas><canvas class="ov" width="600" height="14"></canvas></div><label class="xl">A<input id="xf" type="range" min="0" max="100" value="0">B</label></div></div><nav class="tabs"><button class="tab on" data-p="fx">FX</button><button class="tab" data-p="live">Live</button><button class="tab" data-p="mus">Music</button><button class="tab" data-p="yt">YouTube</button><button class="tab" data-p="smp">Sampler</button><button class="tab" data-p="ai">AI DJ</button><button class="tab" data-p="auto">Auto-mix</button></nav>
 <div id="decks" class="decks"></div>
 
 <div class="br"><aside id="sb" class="sb"></aside><div class="bt"><div class="bh"><b>Library</b><label class="fdl big">&#65291; Add songs<input id="f" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.opus" multiple style="display:none"></label><label class="fdl big">&#128193; Add folder<input id="fd2" type="file" webkitdirectory multiple style="display:none"></label><span id="impst" class="mu"></span></div><div id="lib" class="mu">No songs yet. Add songs with the file picker, then tag each genre.</div></div></div>
-<section class="pn card" id="p-fx"><b>FX</b><div id="fxs"></div></section><section class="pn card" id="p-ai" hidden><b>AI DJ</b><div class="row"><label><input type="checkbox" id="smart" checked> Smart party order for AUTOMATIC</label><label><input type="checkbox" id="ann" checked> Voice announcements</label></div><div class="row"><input id="msg" type="text" placeholder="Custom shout-out (optional)"><button id="say">Announce now</button></div><div class="row"><button id="pl">Preview party playlist</button><button id="rf">Refresh suggestions</button></div><b>Suggested next</b><div id="recs" class="mu">Load a song to get suggestions.</div><b>Party playlist</b><div id="pls" class="mu">Pick a genre in Auto-mix, then press Preview.</div></section><section class="pn card" id="p-live" hidden><b>Live</b>
+<section class="pn card" id="p-fx"><b>FX</b><div id="fxs"></div></section><section class="pn card" id="p-ai" hidden><b>AI DJ</b><div class="row"><label><input type="checkbox" id="smart" checked> Smart party order for AUTOMATIC</label><label><input type="checkbox" id="ann" checked> Say my shout-out when mixing (never song names)</label></div><div class="row"><input id="msg" type="text" placeholder="Custom shout-out (optional)"><button id="say">Announce now</button></div><div class="row"><button id="pl">Preview party playlist</button><button id="rf">Refresh suggestions</button></div><b>Suggested next</b><div id="recs" class="mu">Load a song to get suggestions.</div><b>Party playlist</b><div id="pls" class="mu">Pick a genre in Auto-mix, then press Preview.</div></section><section class="pn card" id="p-live" hidden><b>Live</b>
 <div class="row"><button id="micb">&#127908; Mic off</button><label style="flex:1 1 160px">Mic level<input type="range" id="micv" min="0" max="150" value="100"></label></div>
 <div class="row"><label><input type="checkbox" id="duckc" checked> Lower music while I talk or a drop plays</label></div>
 <div class="mu">Use headphones with the mic, or keep speaker volume low, to avoid feedback.</div>
@@ -277,7 +279,10 @@ button,select,input[type=text],input[type=file]{max-width:100%}
 <div class="row"><input id="dropf" type="file" accept="audio/*" multiple><label style="flex:1 1 140px">Drop vol<input type="range" id="dropv" min="0" max="150" value="100"></label></div>
 <div id="drops" class="row"><span class="mu">Add jingles, tags or recorded station IDs. Each becomes a button.</span></div>
 <div class="row"><input id="sid" type="text" placeholder="Spoken station ID, e.g. You are listening to..." style="flex:1 1 200px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:7px;font:inherit"><button id="sidb">Speak</button></div>
-</section><section class="pn card" id="p-yt" hidden><button id="ycl" title="Close">&#10005;</button><b>YouTube</b>
+</section><section class="pn card" id="p-mus" hidden><button id="mcl" title="Close">&#10005;</button><b>Music search</b>
+<div class="row"><input id="msq" type="text" placeholder="Search songs or artists" style="flex:1 1 200px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:9px;font:inherit"><button id="msb">Search</button><button id="mtr">Trending</button></div>
+<div class="mu">Free full-length tracks from independent artists on Audius. Load a track into a deck (full EQ, scratch and recording work), or add it to your library for the auto DJ. Powered by Audius. Please credit the artists.</div>
+<div id="mst" class="mu"></div><div id="mres"></div></section><section class="pn card" id="p-yt" hidden><button id="ycl" title="Close">&#10005;</button><b>YouTube</b>
 <div class="row"><input id="ysq" type="text" placeholder="Search a song or artist" style="flex:1 1 200px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:9px;font:inherit"><button id="ysb">Search</button></div>
 <div id="ytw" style="aspect-ratio:16/9;width:100%;background:#000;border-radius:8px;overflow:hidden;margin-top:8px"><div id="ytp"></div></div>
 <div class="row"><button id="yp">&#9654; / &#10074;&#10074;</button><button id="yv0">&#9198;</button><button id="yv1">&#9197;</button><button id="yfo">Fade out</button><button id="yfi">Fade in</button></div>
@@ -285,7 +290,7 @@ button,select,input[type=text],input[type=file]{max-width:100%}
 <div id="yres"></div>
 <div class="mu">YouTube plays in its own player: volume and fades only (no EQ, cue or recording). Needs internet.</div>
 <div class="row"><input id="yu" type="text" placeholder="or paste a YouTube link" style="flex:1 1 200px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:7px;font:inherit"><button id="yl">Load</button></div>
-<details><summary class="mu">Search setup (one time)</summary><div class="mu">Search needs a free YouTube Data API key: console.cloud.google.com, create a project, enable &quot;YouTube Data API v3&quot;, then Credentials &gt; Create API key. Paste it here. It stays on this device only.</div><div class="row"><input id="ykey" type="text" placeholder="API key" style="flex:1 1 200px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:7px;font:inherit"><button id="yks">Save key</button></div></details></section><section class="pn card" id="p-smp" hidden><b>Sampler</b><div id="fxb"></div></section><section class="pn card" id="p-auto" hidden><b>Auto-mix settings</b><div class="row"><select id="gs"></select><select id="fd"><option value="8">8s blend</option><option value="12" selected>12s blend</option><option value="16">16s blend</option></select></div><div class="mu">Pick a genre and blend length, then press AUTOMATIC at the top. Only songs tagged with that genre are played, nearest BPM next, with beat-matched, phrase-aligned transitions: bass swaps, filter sweeps, echo-outs, scratches and backspins.</div><div class="row"><label><input type="checkbox" id="scr" checked> Scratches, backspins &amp; echo-outs</label></div></section>
+<details><summary class="mu">Search setup (one time)</summary><div class="mu">Search needs a free YouTube Data API key: console.cloud.google.com, create a project, enable &quot;YouTube Data API v3&quot;, then Credentials &gt; Create API key. Paste it here. It stays on this device only.</div><div class="row"><input id="ykey" type="text" placeholder="API key" style="flex:1 1 200px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:7px;font:inherit"><button id="yks">Save key</button></div></details></section><section class="pn card" id="p-smp" hidden><b>Sampler</b><div id="fxb"></div></section><section class="pn card" id="p-auto" hidden><b>Auto-mix settings</b><div class="row"><select id="gs"></select><select id="fd"><option value="8">8s quick blend</option><option value="12">12s smooth</option><option value="16" selected>16s extra smooth</option></select></div><div class="mu">Pick a genre and blend length, then press AUTOMATIC at the top. Only songs tagged with that genre are played, nearest BPM next, with beat-matched, phrase-aligned transitions: bass swaps, filter sweeps, echo-outs, scratches and backspins.</div><div class="row"><label>Mix every<select id="dpf"><option value="45">45 s</option><option value="60">1 min</option><option value="90" selected>1:30</option><option value="120">2 min</option><option value="0">When the song nearly ends</option></select></label><label>DJ effects<select id="dfx"><option value="0">Off</option><option value="1">Light</option><option value="2" selected>Medium</option><option value="3">Heavy</option></select></label></div><div class="mu">The auto DJ does not wait for a song to finish: it mixes into the next one on the beat after the time you choose. Effects add scratches, backspins, tape stops, loop rolls, echo and reverb throws, filter risers and air horns.</div></section>
 <p class="mu">Voice only / No voice uses stereo centre-channel splitting. It is an approximation: best on studio tracks with centred vocals, and some voice or music leaks through.</p>
 </div>
 <script>
@@ -535,7 +540,7 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.se
 
 /* ===================== v3: fast load, folder import, vocal split, pro auto-DJ, YouTube search ===================== */
 const Zs=ms=>new Promise(r=>setTimeout(r,ms));
-const ZC=new Map();const ZCset=(t,b)=>{ZC.delete(t);ZC.set(t,b);while(ZC.size>4)ZC.delete(ZC.keys().next().value)};
+const ZC=new Map();const ZMAX=(navigator.deviceMemory&&navigator.deviceMemory<=4)?3:6;const ZCset=(t,b)=>{ZC.delete(t);ZC.set(t,b);while(ZC.size>ZMAX){let ev=null;for(const k of ZC.keys())if(k!==t&&!decks.some(d=>d.t===k)&&!(am&&am.next===k)){ev=k;break}if(!ev)break;ZC.delete(ev)}};
 let Zq=[],Zrun=false,Zdone=0,Ztot=0,Zload=0;
 async function Zdrain(){if(Zrun)return;Zrun=true;
  while(Zq.length){while(Zload)await Zs(150);const t=Zq.shift();
@@ -547,8 +552,8 @@ async function importFiles(files){AC.resume();let n=0;
   if(lib.some(t=>t.file.name==f.name&&t.file.size==f.size))continue;
   const t={file:f,name:f.name.replace(/\.[^.]+$/,''),genre:'Untagged',bpm:0};lib.push(t);Zq.push(t);Ztot++;n++}
  render();if(!n)$('#impst').textContent='No new audio files found.';Zdrain()}
-async function load(d,t){Zload++;try{d.halt();if(d.sep){d.sep.terminate();d.sep=null}d.buf=null;d.alt=null;d.mname='full';const ti=d.el.querySelector('.ti');ti.textContent='Loading...';
- let b=ZC.get(t);if(!b){b=await dec(t.file)}ZCset(t,b);await Zs(0);
+async function load(d,t){Zload++;try{d.halt();if(d.sep){d.sep.terminate();d.sep=null}d.buf=null;d.alt=null;d.grid=null;d.mname='full';const ti=d.el.querySelector('.ti');ti.textContent='Loading...';
+ while(t.pre)await Zs(40);let b=ZC.get(t);if(!b){b=await dec(t.file)}ZCset(t,b);await Zs(0);
  d.buf=b;d.pk=peaks(b);d.rb=null;if(!(t.bpm>0))t.bpm=detect(b);d.bpm=t.bpm;d.t=t;d.off=0;d.cue=0;d.loop=false;d.hcs=[];
  d.el.querySelectorAll('.hcs button').forEach(x=>{x.classList.remove('set');x.querySelector('i').textContent=''});d.el.querySelector('[data-a=loop]').classList.remove('on');d.setRate(1);ti.textContent=t.name;d.mode('full');render()}
  finally{Zload--}}
@@ -607,38 +612,73 @@ function Zrate(d,t){const T0=performance.now(),r0=d.rate;const iv=setInterval(()
 function ZxTo(x1,sec){const x0=X,T0=AC.currentTime;return new Promise(r=>{const iv=setInterval(()=>{const k=Math.min(1,(AC.currentTime-T0)/sec);xf(x0+(x1-x0)*Zease(k));$('#xf').value=X*100;if(k>=1||!am){clearInterval(iv);r()}},25)})}
 const Zecho=on=>{if(on)fxset(0,55);else if(!$('#echo').classList.contains('on'))fxset(0,0)};
 function Zreset(d){d.lo.gain.value=d.eq.lo;d.mi.gain.value=d.eq.mi;d.hi.gain.value=d.eq.hi;d.fl.type='lowpass';d.fl.frequency.value=20000;const f=d.el.querySelector('[data-k=fl]');if(f)f.value=0}
-async function trans(){am.busy=true;const c=decks[am.deck],o=decks[1-am.deck],cr=c.bpm*c.rate,t=pick(cr);
+const Zhit=(ms,f)=>setTimeout(f,Math.max(0,ms));
+function Zscr(d,ms,k){if(!d.buf||d.sc)return Promise.resolve();if(!d.rb)d.rb=rev(d.buf);const s={pos:d.pos(),was:d.play,g:null},p0=s.pos,T0=performance.now();d.sc=s;d.halt();
+ return new Promise(res=>{const iv=setInterval(()=>{const t=(performance.now()-T0)/1000,el=.03,v=k=='baby'?Math.sin(t*13.8)*1.7:k=='fast'?Math.sin(t*31)*2.4:Math.sin(t*9)*1.4;
+  if(t*1000>=ms){clearInterval(iv);d.sc=null;const pt=clamp(p0+t*d.rate,0,d.buf.duration);d.off=pt;if(s.was)d.go(pt);res();return}
+  if(Math.abs(v)<.2)return;const dt=v*el;s.pos=clamp(s.pos+dt,0,d.buf.duration);d.ang+=dt/1.8*360;gr(d,s,dt,el)},30)})}
+function Zriser(d,tb,sec){const iv=setInterval(()=>{const q=(AC.currentTime-(tb-sec))/sec;if(!am||q>=1){clearInterval(iv);Zreset(d);return}if(q>0){d.fl.type='highpass';d.fl.frequency.value=20*Math.pow(75,q*q)}},40)}
+function Zdrop(fx){if(!fx)return;if(Math.random()<[0,.12,.24,.38][fx])horn();else if(Math.random()<[0,.1,.2,.3][fx])crowd('cheer')}
+async function Zpre(t){if(!t||ZC.get(t)||t.pre)return;t.pre=1;try{const b=await dec(t.file);ZCset(t,b);if(!(t.bpm>0)){await Zs(0);t.bpm=detect(b)}}catch(e){}t.pre=0}
+async function trans(){am.busy=true;const c=decks[am.deck],o=decks[1-am.deck],cr=c.bpm*c.rate;let t=am.next;am.next=null;if(!t)t=pick(cr);
  if(!t){am=null;ast('No more songs.');return}
- if($('#ann').checked)say(($('#msg').value?$('#msg').value+'. ':'')+'Coming up next: '+t.name.replace(/[_\-]+/g,' '));
+ if($('#ann').checked&&$('#msg').value.trim())say($('#msg').value.trim());
  await load(o,t);if(!am)return;
  let r=cr/o.bpm;for(const m of[.5,2])if(Math.abs(r*m-1)<Math.abs(r-1))r*=m;
- const matched=Math.abs(r-1)<.12,scr=$('#scr')&&$('#scr').checked;let kind='blend';
- if(!matched)kind=scr?(Math.random()<.5?'scratch':'backspin'):'cut';else if(scr){const q=Math.random();kind=q<.6?'blend':q<.8?'scratch':'backspin'}
+ const matched=Math.abs(r-1)<.12,fx=+$('#dfx').value;let kind='blend';
+ if(fx>0){const w=matched?{blend:[70,45,28][fx-1],scratch:[10,16,20][fx-1],backspin:[6,10,14][fx-1],brake:[4,6,8][fx-1],roll:[10,23,30][fx-1]}:{scratch:40,backspin:35,brake:25};
+  let q=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w){q-=w[k];if(q<=0){kind=k;break}}}else if(!matched)kind='cut';
  o.setRate(matched?r:1);const P=60/(c.bpm*c.rate),Pt=60/c.bpm,Po=60/(o.bpm*o.rate);
- const beats=clamp(Math.round(am.fade/P/4)*4,8,32),Fm=beats*P,ph0=gridPhase(c.buf,c.bpm,0,30),p0=c.pos()+3*c.rate,pl=gridPhase(c.buf,c.bpm,p0,16);
- const maxPos=c.buf.duration-(kind=='blend'?Fm*c.rate:2)-1;let cand=null;
+ const beats=clamp(Math.round(am.fade/P/4)*4,8,32),Fm=beats*P,ph0=(c.grid&&c.grid.b===c.buf)?c.grid.ph:gridPhase(c.buf,c.bpm,0,30),p0=c.pos()+3*c.rate,pl=gridPhase(c.buf,c.bpm,p0,16);
+ const maxPos=c.buf.duration-(kind=='blend'?Fm*c.rate:3)-1;let cand=null;
  for(let x=pl;x<p0+17*Pt&&x<maxPos;x+=Pt){if(Math.round((x-ph0)/Pt)%16==0){cand=x;break}}
  if(cand==null)cand=Math.min(pl,Math.max(p0,maxPos));
  let tb=AC.currentTime+(cand-c.pos())/c.rate;if(tb<AC.currentTime+.4)tb+=P;
- const so=gridPhase(o.buf,o.bpm,0,Math.min(30,o.buf.duration)),lbl={blend:'blend',scratch:'scratch',backspin:'backspin',cut:'echo cut'}[kind];
- ast('Mixing into: '+t.name+' ('+lbl+')');
+ if(kind=='scratch'&&!o.rb)o.rb=rev(o.buf);if((kind=='backspin'||kind=='roll')&&!c.rb)c.rb=rev(c.buf);
+ const so=gridPhase(o.buf,o.bpm,0,Math.min(30,o.buf.duration));
+ ast('Mixing into: '+t.name+' ('+({blend:'smooth blend',scratch:'scratch-in',backspin:'backspin',brake:'tape stop',roll:'loop roll',cut:'echo cut'}[kind])+')');
  const x0=X,x1=am.deck?0:1;
- if(kind=='blend'){o.lo.gain.value=-24;o.mi.gain.value=-8;o.hi.gain.value=-6;await Zwait(tb);if(!am)return;goAt(o,so,tb);let sw=0,ec=0;
+ if(kind=='blend'){o.lo.gain.value=-24;o.mi.gain.value=-8;o.hi.gain.value=-6;await Zwait(tb);if(!am)return;goAt(o,so,tb);let sw=0,ec=0,fl=0,rv=0;
   await new Promise(res=>{const iv=setInterval(()=>{if(!am){clearInterval(iv);return res()}const T=AC.currentTime,k=clamp((T-tb)/Fm,0,1);
-   xf(x0+(x1-x0)*Zease(clamp((k-.1)/.85,0,1)));$('#xf').value=X*100;o.mi.gain.value=-8*(1-Math.min(1,k*2));o.hi.gain.value=-6*(1-Math.min(1,k*2.5));
+   xf(x0+(x1-x0)*Zease(clamp((k-.08)/.88,0,1)));$('#xf').value=X*100;o.mi.gain.value=-8*(1-Math.min(1,k*2));o.hi.gain.value=-6*(1-Math.min(1,k*2.5));
    if(k>=.5&&!sw){sw=1;c.lo.gain.setTargetAtTime(-24,T,.06);o.lo.gain.setTargetAtTime(o.eq.lo,T,.06)}
    if(k>.62){const q=(k-.62)/.38;c.mi.gain.value=c.eq.mi-14*q;c.hi.gain.value=c.eq.hi-10*q;c.fl.type='highpass';c.fl.frequency.value=20*Math.pow(70,q*q)}
-   if(k>.88&&!ec&&scr){ec=1;Zecho(1)}if(k>=1){clearInterval(iv);res()}},40)});
-  c.halt();c.off=0;Zreset(c);Zreset(o);if(scr)setTimeout(()=>Zecho(0),2600);Zrate(o,t)}
- else{Zreset(o);const ec=kind!='backspin';
-  if(ec&&scr!==false)setTimeout(()=>Zecho(1),Math.max(0,(tb-AC.currentTime-2*P)*1000));
+   if(fx>=2&&k>.25&&!fl){fl=1;fxset(2,45)}if(fl==1&&k>.8){fl=2;fxset(2,0)}
+   if(fx>=1&&k>.9&&!rv){rv=1;fxset(1,40)}if(fx>=1&&k>.88&&!ec){ec=1;Zecho(1)}
+   if(k>=1){clearInterval(iv);res()}},40)});
+  c.halt();c.off=0;Zreset(c);Zreset(o);setTimeout(()=>{Zecho(0);fxset(1,0);fxset(2,0)},2600);Zrate(o,t)}
+ else{Zreset(o);
+  if(fx>=2&&kind!='backspin'&&kind!='roll')Zriser(c,tb,Math.min(4*P,6));
+  if(kind!='backspin'&&kind!='brake'&&kind!='roll')Zhit((tb-AC.currentTime-2*P)*1000,()=>Zecho(1));
+  if(kind=='roll'){const st=len=>()=>{if(!am||c.sc)return;const p=c.pos();c.loop=true;c.ls=p;c.le=p+len;c.go(p)};const n=AC.currentTime;
+   Zhit((tb-n-2*P)*1000,st(Pt/2));Zhit((tb-n-P)*1000,st(Pt/4));Zhit((tb-n-P/2)*1000,st(Pt/8))}
   await Zwait(tb);if(!am)return;
-  if(kind=='scratch'){const k=Math.random()<.5?'baby':'fast';o.off=so+2*Po;autoScr(o,k);ZxTo(x1,.12);await Zs(1480);if(!am)return;goAt(o,so,AC.currentTime+.02);c.halt();c.off=0}
-  else if(kind=='backspin'){goAt(o,so,tb);autoScr(c,'rewind');await Zs(150);ZxTo(x1,.7);await Zs(1280);c.halt();c.off=0}
+  if(kind=='scratch'){o.off=so+2*Po;const ps=Zscr(o,1450,Math.random()<.5?'baby':'fast');ZxTo(x1,.12);await ps;if(!am)return;goAt(o,so,AC.currentTime+.02);c.halt();c.off=0;Zdrop(fx)}
+  else if(kind=='backspin'){goAt(o,so,tb);autoScr(c,'rewind');await Zs(150);ZxTo(x1,.7);await Zs(1280);c.halt();c.off=0;Zdrop(fx)}
+  else if(kind=='brake'){goAt(o,so,tb);brake(c,1.3);await Zs(120);ZxTo(x1,1);await Zs(1300);c.halt();c.off=0;Zdrop(fx)}
+  else if(kind=='roll'){goAt(o,so,tb);ZxTo(x1,.12);await Zs(350);c.loop=false;c.halt();c.off=0;Zdrop(fx)}
   else{ZxTo(x1,.15);goAt(o,so,tb);await Zs(400);c.halt();c.off=0}
-  Zreset(c);setTimeout(()=>Zecho(0),2600);if(matched)Zrate(o,t)}
- if(am){am.deck=1-am.deck;am.busy=false}}
+  Zreset(c);c.loop=false;setTimeout(()=>Zecho(0),2600);if(matched)Zrate(o,t)}
+ o.grid=null;if(am){am.deck=1-am.deck;am.busy=false}}
+function Zflav(){if(!am||am.busy)return;const fx=+$('#dfx').value;if(!fx)return;const c=decks[am.deck];if(!c.play||!c.buf||c.sc||c.loop||!(c.bpm>0))return;
+ const pf=+$('#dpf').value,pos=c.pos();if((c.buf.duration-pos)/c.rate<26||(pf>0&&pos>pf-20)||pos<8)return;
+ if(!c.grid||c.grid.b!==c.buf)c.grid={b:c.buf,ph:gridPhase(c.buf,c.bpm,0,30),last:-9};
+ const Pt=60/c.bpm,Pr=Pt/c.rate,k=(pos-c.grid.ph)/Pt,nb=Math.ceil(k/4+.001)*4,posN=c.grid.ph+nb*Pt,dt=(posN-pos)/c.rate;
+ if(dt<1.3||dt>2.9||c.grid.last>=nb)return;c.grid.last=nb;if(Math.random()>[0,.13,.26,.42][fx])return;c.grid.last=nb+4;
+ const w={echo:30,riser:22,roll:18,scr:18,wash:12};if(fx>=2)w.horn=6;let q=Math.random()*Object.values(w).reduce((a,b)=>a+b,0),f='echo';for(const x in w){q-=w[x];if(q<=0){f=x;break}}
+ const tN=AC.currentTime+dt;
+ if(f=='echo'){Zhit((dt-Pr)*1000,()=>Zecho(1));Zhit((dt+Pr)*1000,()=>Zecho(0))}
+ else if(f=='wash'){Zhit((dt-1.5*Pr)*1000,()=>fxset(1,55));Zhit((dt+.5*Pr)*1000,()=>fxset(1,0))}
+ else if(f=='riser'){Zriser(c,tN,dt);Zhit((dt-.5*Pr)*1000,()=>Zecho(1));Zhit((dt+Pr)*1000,()=>Zecho(0))}
+ else if(f=='roll'){Zhit((dt-Pr)*1000,()=>{if(!am||c.sc)return;const p=c.pos();c.loop=true;c.ls=p;c.le=p+Pt/4;c.go(p)});Zhit((dt-.05)*1000,()=>{if(!am)return;c.loop=false;goAt(c,posN,tN)})}
+ else if(f=='scr'){if(!c.rb)c.rb=rev(c.buf);Zhit((dt-Pr)*1000,()=>{Zscr(c,Pr*1000,Math.random()<.5?'baby':'fast')})}
+ else if(f=='horn')Zhit(dt*1000,horn)}
+setInterval(()=>{if(!am)return;const c=decks[am.deck];
+ if(!am.busy){if(!am.next&&c.play&&c.buf&&!Zload){const t=pick(c.bpm*c.rate);if(t){am.next=t;Zpre(t)}}
+  const pf=+$('#dpf').value;if(pf>0&&c.play&&c.buf&&c.pos()>=Math.max(20,pf-14))trans()}
+ Zflav()},400);
 setInterval(()=>{if(!am||am.busy)return;const c=decks[am.deck];if(c.play&&c.buf&&(c.buf.duration-c.pos())/c.rate<am.fade+24)trans()},500);
+let Zh=0;$('#lib').addEventListener('pointerover',e=>{const r=e.target.closest('.tr'),b=r&&r.querySelector('[data-l]');if(!b)return;const t=lib[+b.dataset.l.slice(0,-1)];clearTimeout(Zh);Zh=setTimeout(()=>Zpre(t),200)});
 
 /* ---- YouTube search (YouTube Data API key kept on this device) ---- */
 {const KEY0='';const gk=()=>{try{return localStorage.getItem('yt_key')||KEY0}catch(e){return KEY0}};
@@ -655,4 +695,25 @@ setInterval(()=>{if(!am||am.busy)return;const c=decks[am.deck];if(c.play&&c.buf&
    if(!R.children.length)R.textContent='No results.'}catch(e){R.textContent='Could not reach YouTube. Check your internet connection.'}}
  $('#ysb').onclick=go;$('#ysq').onkeydown=e=>{if(e.key=='Enter')go()};
  $('#yres').onclick=e=>{const r=e.target.closest('[data-v]');if(!r)return;$('#yu').value='https://youtu.be/'+r.dataset.v;$('#yl').click()}}
+
+/* ---- Music search (Audius: free, no key, full-length tracks) ---- */
+{const APP='DJStudio',FALL='https://discoveryprovider.audius.co';let hosts=null,au=null;
+ const st=m=>$('#mst').textContent=m;
+ async function hostList(){if(hosts)return hosts;hosts=[];try{const j=await(await fetch('https://api.audius.co')).json();if(j&&j.data)hosts=j.data.slice().sort(()=>Math.random()-.5).slice(0,3)}catch(e){}hosts.push(FALL);return hosts}
+ async function api(path){let err;for(const h of await hostList()){try{const r=await fetch(h+path+(path.includes('?')?'&':'?')+'app_name='+APP);if(r.ok)return{j:await r.json(),h}}catch(e){err=e}}throw err||new Error('offline')}
+ const mmss=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+ function show(list){const R=$('#mres');R.textContent='';(list||[]).filter(t=>t.is_streamable!==false).forEach(t=>{const row=document.createElement('div');row.className='mr';row.dataset.id=t.id;row.dataset.n=(t.user&&t.user.name?t.user.name+' - ':'')+t.title;
+  const im=new Image();im.alt='';im.src=(t.artwork&&(t.artwork['150x150']||t.artwork['480x480']))||'';const w=document.createElement('div'),b=document.createElement('b'),m=document.createElement('div');b.textContent=t.title;m.className='mu';m.textContent=(t.user&&t.user.name||'')+(t.duration?' · '+mmss(t.duration):'');w.append(b,m);
+  row.append(im,w);for(const[k,l]of[['p','\u25B6'],['0','A'],['1','B'],['l','+ Library']]){const x=document.createElement('button');x.dataset.k=k;x.textContent=l;x.title=k=='p'?'Preview':k=='l'?'Add to library':'Load into deck '+l;row.append(x)}R.append(row)});
+  if(!R.children.length)R.textContent='No results.'}
+ async function search(trend){const q=$('#msq').value.trim();if(!trend&&!q)return;st(trend?'Loading trending...':'Searching...');
+  try{const{j}=await api(trend?'/v1/tracks/trending?limit=20':'/v1/tracks/search?limit=20&query='+encodeURIComponent(q));st('');show(j.data)}catch(e){st('Could not reach Audius. Check your internet connection.')}}
+ $('#msb').onclick=()=>search(false);$('#mtr').onclick=()=>search(true);$('#msq').onkeydown=e=>{if(e.key=='Enter')search(false)};$('#mcl').onclick=()=>$('[data-p=fx]').click();
+ async function fetchTrack(id,name){st('Downloading '+name+'...');const{h}=await api('/v1/tracks/'+encodeURIComponent(id));const r=await fetch(h+'/v1/tracks/'+encodeURIComponent(id)+'/stream?app_name='+APP);if(!r.ok)throw new Error('stream');const bl=await r.blob();
+  return new File([bl],name.replace(/[\\/:*?"<>|]+/g,'').slice(0,90)+'.mp3',{type:bl.type||'audio/mpeg'})}
+ $('#mres').onclick=async e=>{const b=e.target.closest('button'),row=e.target.closest('.mr');if(!b||!row)return;const id=row.dataset.id,name=row.dataset.n,k=b.dataset.k;
+  if(k=='p'){if(au){au.pause();if(au.dataset.id==id){au=null;b.textContent='\u25B6';return}}const{h}=await api('/v1/tracks/'+encodeURIComponent(id)).catch(()=>({h:FALL}));au=new Audio(h+'/v1/tracks/'+encodeURIComponent(id)+'/stream?app_name='+APP);au.dataset.id=id;au.play().catch(()=>st('Could not preview this track.'));$('#mres').querySelectorAll('[data-k=p]').forEach(x=>x.textContent='\u25B6');b.textContent='\u275A\u275A';return}
+  b.disabled=true;try{AC.resume();const f=await fetchTrack(id,name);const n=lib.length;await importFiles([f]);const t=lib.find(x=>x.file===f)||lib[lib.length-1];
+   if(k=='l'){st('Added to your library.')}else{await load(decks[+k],t);st('Loaded into deck '+(+k?'B':'A')+'.')}}
+  catch(x){st('Could not download this track (blocked or offline). You can still preview it with the play button.')}b.disabled=false}}
 </script></body></html>
